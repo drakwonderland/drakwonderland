@@ -1,4 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Repo Galaxy for @drakwonderland">
+<style>
+    @keyframes galaxySettle {
+      0% { opacity: 0.82; transform: scale(0.985); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes starPulse {
+      0% { opacity: 0.75; }
+      50% { opacity: 1; }
+      100% { opacity: 0.92; }
+    }
+    .galaxy-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: galaxySettle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-star {
+      animation: starPulse 2.4s ease-out 1 both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .galaxy-spin, .hero-star { animation: none !important; }
+    }
+  </style>
 <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#080d1a"/>
@@ -191,6 +213,7 @@
 <circle cx="672.3" cy="193.9" r="0.97" fill="#e2e8f0" opacity="0.16"/>
 <circle cx="377.4" cy="185.5" r="1.08" fill="#fde68a" opacity="0.17"/>
 <circle cx="593.5" cy="256.2" r="0.72" fill="#e2e8f0" opacity="0.49"/>
+<g class="galaxy-spin">
 <circle cx="639.1" cy="184.0" r="2.02" fill="#3178c6" opacity="0.52"/>
 <circle cx="630.6" cy="186.0" r="1.67" fill="#3178c6" opacity="0.32"/>
 <circle cx="640.3" cy="187.8" r="1.74" fill="#3178c6" opacity="0.38"/>
@@ -464,42 +487,45 @@
 <circle cx="718.4" cy="280.2" r="1.54" fill="#e78b24" opacity="0.36"/>
 <circle cx="697.8" cy="280.4" r="1.25" fill="#e78b24" opacity="0.39"/>
 <g transform="translate(605 184) rotate(-14)"><ellipse cx="0" cy="0" rx="46" ry="22" fill="none" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="0.9"/><ellipse cx="0" cy="0" rx="25" ry="12" fill="none" stroke="#bfdbfe" stroke-opacity="0.24" stroke-width="0.9"/><circle cx="0" cy="0" r="14" fill="url(#starGlowCool)"/><circle cx="0" cy="0" r="3.4" fill="#f8fafc"/></g>
+<g class="hero-star">
 <circle cx="642.6" cy="124.3" r="18" fill="url(#starGlowWarm)"/>
 <circle cx="642.6" cy="124.3" r="8.4" fill="none" stroke="#e78b24" stroke-opacity="0.48" stroke-width="1"/>
 <circle cx="642.6" cy="124.3" r="5.2" fill="#e78b24"/>
 <circle cx="642.6" cy="124.3" r="2.2" fill="#fffbeb"/>
+</g>
 <text x="652.6" y="122.3" text-anchor="start" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">ccs20project</tspan><tspan fill="#fbbf24"> &#9733; 1</tspan></text>
-<circle cx="505.3" cy="229.4" r="7" fill="#f1e05a" opacity="0.18"/>
-<circle cx="505.3" cy="229.4" r="2.6" fill="#f1e05a"/>
-<circle cx="505.3" cy="229.4" r="1.1" fill="#f8fafc"/>
-<text x="495.3" y="233.4" text-anchor="end" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">drakwonderland</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
-<circle cx="580.0" cy="261.4" r="7" fill="#3178c6" opacity="0.18"/>
-<circle cx="580.0" cy="261.4" r="2.6" fill="#3178c6"/>
-<circle cx="580.0" cy="261.4" r="1.1" fill="#f8fafc"/>
-<text x="570.0" y="265.4" text-anchor="end" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">TeamOhmMyGrid</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
-<circle cx="510.5" cy="140.1" r="7" fill="#f1e05a" opacity="0.18"/>
-<circle cx="510.5" cy="140.1" r="2.6" fill="#f1e05a"/>
-<circle cx="510.5" cy="140.1" r="1.1" fill="#f8fafc"/>
-<text x="500.5" y="138.1" text-anchor="end" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">Nvidium</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
-<circle cx="486.1" cy="214.5" r="7" fill="#7e5bef" opacity="0.18"/>
-<circle cx="486.1" cy="214.5" r="2.6" fill="#7e5bef"/>
-<circle cx="486.1" cy="214.5" r="1.1" fill="#f8fafc"/>
-<text x="476.1" y="200.5" text-anchor="end" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">ccs10TempProject</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
-<circle cx="712.9" cy="98.0" r="7" fill="#e78b24" opacity="0.18"/>
-<circle cx="712.9" cy="98.0" r="2.6" fill="#e78b24"/>
-<circle cx="712.9" cy="98.0" r="1.1" fill="#f8fafc"/>
-<circle cx="588.4" cy="88.7" r="7" fill="#e34c26" opacity="0.18"/>
-<circle cx="588.4" cy="88.7" r="2.6" fill="#e34c26"/>
-<circle cx="588.4" cy="88.7" r="1.1" fill="#f8fafc"/>
-<circle cx="472.2" cy="247.6" r="7" fill="#3178c6" opacity="0.18"/>
-<circle cx="472.2" cy="247.6" r="2.6" fill="#3178c6"/>
-<circle cx="472.2" cy="247.6" r="1.1" fill="#f8fafc"/>
-<circle cx="652.5" cy="108.6" r="7" fill="#e78b24" opacity="0.18"/>
-<circle cx="652.5" cy="108.6" r="2.6" fill="#e78b24"/>
-<circle cx="652.5" cy="108.6" r="1.1" fill="#f8fafc"/>
-<circle cx="544.6" cy="120.3" r="7" fill="#777BB4" opacity="0.18"/>
-<circle cx="544.6" cy="120.3" r="2.6" fill="#777BB4"/>
-<circle cx="544.6" cy="120.3" r="1.1" fill="#f8fafc"/>
+<circle cx="654.2" cy="235.8" r="7" fill="#3178c6" opacity="0.18"/>
+<circle cx="654.2" cy="235.8" r="2.6" fill="#3178c6"/>
+<circle cx="654.2" cy="235.8" r="1.1" fill="#f8fafc"/>
+<text x="664.2" y="239.8" text-anchor="start" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">TeamOhmMyGrid</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
+<circle cx="482.5" cy="188.6" r="7" fill="#f1e05a" opacity="0.18"/>
+<circle cx="482.5" cy="188.6" r="2.6" fill="#f1e05a"/>
+<circle cx="482.5" cy="188.6" r="1.1" fill="#f8fafc"/>
+<text x="472.5" y="192.6" text-anchor="end" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">Nvidium</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
+<circle cx="506.4" cy="256.4" r="7" fill="#7e5bef" opacity="0.18"/>
+<circle cx="506.4" cy="256.4" r="2.6" fill="#7e5bef"/>
+<circle cx="506.4" cy="256.4" r="1.1" fill="#f8fafc"/>
+<text x="496.4" y="260.4" text-anchor="end" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">ccs10TempProject</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
+<circle cx="624.1" cy="252.1" r="7" fill="#e78b24" opacity="0.18"/>
+<circle cx="624.1" cy="252.1" r="2.6" fill="#e78b24"/>
+<circle cx="624.1" cy="252.1" r="1.1" fill="#f8fafc"/>
+<text x="634.1" y="292.1" text-anchor="start" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600"><tspan fill="#e2e8f0">java-multi-calculator</tspan><tspan fill="#94a3b8"> &#9733; 0</tspan></text>
+<circle cx="490.3" cy="137.8" r="7" fill="#e34c26" opacity="0.18"/>
+<circle cx="490.3" cy="137.8" r="2.6" fill="#e34c26"/>
+<circle cx="490.3" cy="137.8" r="1.1" fill="#f8fafc"/>
+<circle cx="621.6" cy="279.3" r="7" fill="#3178c6" opacity="0.18"/>
+<circle cx="621.6" cy="279.3" r="2.6" fill="#3178c6"/>
+<circle cx="621.6" cy="279.3" r="1.1" fill="#f8fafc"/>
+<circle cx="675.7" cy="252.2" r="7" fill="#e78b24" opacity="0.18"/>
+<circle cx="675.7" cy="252.2" r="2.6" fill="#e78b24"/>
+<circle cx="675.7" cy="252.2" r="1.1" fill="#f8fafc"/>
+<circle cx="491.9" cy="173.7" r="7" fill="#777BB4" opacity="0.18"/>
+<circle cx="491.9" cy="173.7" r="2.6" fill="#777BB4"/>
+<circle cx="491.9" cy="173.7" r="1.1" fill="#f8fafc"/>
+<circle cx="482.5" cy="239.8" r="7" fill="#f1e05a" opacity="0.18"/>
+<circle cx="482.5" cy="239.8" r="2.6" fill="#f1e05a"/>
+<circle cx="482.5" cy="239.8" r="1.1" fill="#f8fafc"/>
+</g>
 <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
 <text x="44" y="50" font-size="10" font-weight="700" letter-spacing="2.2" fill="#94a3b8">REPO GALAXY</text>
 <text x="44" y="84" font-size="27" font-weight="800" fill="#f8fafc">@drakwonderland</text>

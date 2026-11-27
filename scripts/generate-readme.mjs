@@ -3,9 +3,10 @@ import path from "node:path";
 
 const USERNAME = process.env.GH_USERNAME || "drakwonderland";
 const TOKEN = process.env.GITHUB_TOKEN || "";
-const SUBTITLE = process.env.README_SUBTITLE || "Frontend or full-stack engineer";
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ASSETS_DIR = path.join(ROOT, "assets");
+const README_PATH = path.join(ROOT, "README.md");
+const CACHE_PATH = path.join(ROOT, "scripts", ".lang-cache.json");
 
 const LANG_COLORS = {
   TypeScript: "#3178c6",
@@ -164,6 +165,28 @@ function renderRepoGalaxySvg(data) {
   parts.push(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Repo Galaxy for @${escXml(username)}">`
   );
+  parts.push(`<style>
+    @keyframes galaxySettle {
+      0% { opacity: 0.82; transform: scale(0.985); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes starPulse {
+      0% { opacity: 0.75; }
+      50% { opacity: 1; }
+      100% { opacity: 0.92; }
+    }
+    .galaxy-spin {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: galaxySettle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-star {
+      animation: starPulse 2.4s ease-out 1 both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .galaxy-spin, .hero-star { animation: none !important; }
+    }
+  </style>`);
   parts.push(`<defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#080d1a"/>
@@ -193,8 +216,6 @@ function renderRepoGalaxySvg(data) {
     `<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="15" fill="url(#bgGrad)" stroke="#1e2942" stroke-width="1"/>`
   );
   parts.push(`<g clip-path="url(#cardClip)">`);
-
-  // Ambient cosmic nebula centered on the spiral core
   parts.push(`<ellipse cx="${CX}" cy="${CY}" rx="250" ry="155" fill="url(#nebulaCore)"/>`);
 
   // Background starfield
@@ -208,7 +229,7 @@ function renderRepoGalaxySvg(data) {
     parts.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr.toFixed(2)}" fill="${col}" opacity="${op}"/>`);
   }
 
-  // Spiral arm dust particles colored by top languages
+  parts.push(`<g class="galaxy-spin">`);
   const armColors = topLangs.length
     ? topLangs.map((l) => l.color)
     : ["#3178c6", "#f1e05a", "#e34c26", "#e78b24"];
@@ -230,7 +251,6 @@ function renderRepoGalaxySvg(data) {
     }
   }
 
-  // Subtle orbital ellipses around galactic core
   parts.push(
     `<g transform="translate(${CX} ${CY}) rotate(-14)">` +
       `<ellipse cx="0" cy="0" rx="46" ry="22" fill="none" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="0.9"/>` +
@@ -240,16 +260,17 @@ function renderRepoGalaxySvg(data) {
     `</g>`
   );
 
-  // Place repository stars along their language arm
   const langToArm = new Map();
   topLangs.forEach((l, idx) => langToArm.set(l.name, idx % numArms));
 
   const sortedRepos = [...repos].sort((a, b) => {
+    const aIsProfile = a.name.toLowerCase() === username.toLowerCase() ? 1 : 0;
+    const bIsProfile = b.name.toLowerCase() === username.toLowerCase() ? 1 : 0;
+    if (aIsProfile !== bIsProfile) return aIsProfile - bIsProfile;
     if (b.stargazers_count !== a.stargazers_count) return b.stargazers_count - a.stargazers_count;
     return new Date(b.updated_at).getTime() - new Date(a.updated_at).getTime();
   });
 
-  // Curated radial slots spaced outward from the galactic core
   const slotAnchors = [
     { r: 84, thetaOffset: 0.25 },
     { r: 96, thetaOffset: 1.55 },
@@ -280,10 +301,12 @@ function renderRepoGalaxySvg(data) {
     if (stars > 0) {
       const glowR = 16 + Math.min(stars, 8) * 2;
       const coreR = 4.6 + Math.min(stars, 8) * 0.6;
+      parts.push(`<g class="hero-star">`);
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${glowR}" fill="url(#starGlowWarm)"/>`);
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(coreR + 3.2).toFixed(1)}" fill="none" stroke="${col}" stroke-opacity="0.48" stroke-width="1"/>`);
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${coreR.toFixed(1)}" fill="${col}"/>`);
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.2" fill="#fffbeb"/>`);
+      parts.push(`</g>`);
     } else {
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${col}" opacity="0.18"/>`);
       parts.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="${col}"/>`);
@@ -295,7 +318,6 @@ function renderRepoGalaxySvg(data) {
       const anchor = isRight ? "start" : "end";
       let lx = x + (isRight ? 10 : -10);
       let ly = y + (y >= CY ? 4 : -2);
-      // Avoid crossing the galactic core or colliding with another label
       if (Math.abs(ly - CY) < 20 && Math.abs(lx - CX) < 95) {
         ly = y >= CY ? CY + 24 : CY - 22;
       }
@@ -315,8 +337,8 @@ function renderRepoGalaxySvg(data) {
       );
     }
   });
+  parts.push(`</g>`);
 
-  // Left information column
   const fontSans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
   parts.push(`<g font-family="${fontSans}">`);
   parts.push(`<text x="44" y="50" font-size="10" font-weight="700" letter-spacing="2.2" fill="#94a3b8">REPO GALAXY</text>`);
@@ -338,147 +360,153 @@ function renderRepoGalaxySvg(data) {
   return parts.join("\n");
 }
 
-function renderProjectsListSvg(data) {
-  const { featuredRepos, nowMs } = data;
+function renderProjectsHeaderSvg(projectCount) {
   const W = 900;
-  const headerH = 54;
-  const padX = 28;
-  const gapX = 20;
-  const gapY = 16;
-  const cardW = 412;
-  const cardH = 138;
-  const rows = Math.max(1, Math.ceil(featuredRepos.length / 2));
-  const H = headerH + 18 + rows * cardH + (rows - 1) * gapY + 22;
+  const H = 50;
+  const fontMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Projects list header">
+  <defs>
+    <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#080d1a"/>
+      <stop offset="75%" stop-color="#131836"/>
+      <stop offset="100%" stop-color="#0b1020"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="url(#hdrBg)" stroke="#1e2942" stroke-width="1"/>
+  <g font-family="${fontMono}" font-size="11">
+    <text x="24" y="29" font-weight="700" letter-spacing="2.2" fill="#94a3b8">PROJECTS.LIST</text>
+    <text x="172" y="29" fill="#94a3b8">./projects.sh --all</text>
+    <text x="${W - 24}" y="29" text-anchor="end" fill="#94a3b8">${projectCount} projects</text>
+  </g>
+</svg>`;
+}
 
+function renderProjectCardSvg(repo, nowMs) {
+  const W = 442;
+  const H = 144;
+  const col = langColor(repo.primaryLang);
+  const descLines = wrapText(repo.description, 44, 2);
+  const updated = relativeTime(repo.updated_at, nowMs);
+  const langLabel = repo.primaryLang || "Repository";
+  const pillW = Math.max(46, langLabel.length * 6.5 + 18);
+  const ringCx = W - 48;
+  const ringCy = 84;
+  const ringR = 23;
+  const circ = 2 * Math.PI * ringR;
+  const pct = Math.max(0, Math.min(100, repo.primaryLangPct));
+  const offset = circ * (1 - pct / 100);
   const fontSans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
   const fontMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
-  const parts = [];
-  parts.push(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Brightest stars projects list">`
-  );
-  parts.push(`<defs>
-    <linearGradient id="projBg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#080d1a"/>
-      <stop offset="100%" stop-color="#0b1020"/>
-    </linearGradient>
-    <radialGradient id="projNebula" cx="72%" cy="18%" r="55%">
-      <stop offset="0%" stop-color="#4338ca" stop-opacity="0.22"/>
-      <stop offset="50%" stop-color="#1e3a8a" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="#080d1a" stop-opacity="0"/>
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escXml(repo.name)} project card">
+  <defs>
+    <radialGradient id="cardNebula" cx="85%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#312e81" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0b1121" stop-opacity="0"/>
     </radialGradient>
-    <clipPath id="projClip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="15"/></clipPath>
-  </defs>`);
-
-  parts.push(`<rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="15" fill="url(#projBg)" stroke="#1e2942" stroke-width="1"/>`);
-  parts.push(`<g clip-path="url(#projClip)">`);
-  parts.push(`<rect x="0" y="0" width="${W}" height="${H}" fill="url(#projNebula)"/>`);
-
-  // Header bar
-  parts.push(`<g font-family="${fontMono}" font-size="11">`);
-  parts.push(`<text x="30" y="34" font-weight="700" letter-spacing="2.2" fill="#94a3b8">PROJECTS.LIST</text>`);
-  parts.push(`<text x="176" y="34" fill="#94a3b8">./projects.sh --all</text>`);
-  parts.push(`<text x="${W - 30}" y="34" text-anchor="end" fill="#94a3b8">${featuredRepos.length} projects</text>`);
-  parts.push(`</g>`);
-  parts.push(`<line x1="28" y1="${headerH}" x2="${W - 28}" y2="${headerH}" stroke="#1e293b" stroke-width="1"/>`);
-
-  // 2-column project cards
-  featuredRepos.forEach((repo, i) => {
-    const colIdx = i % 2;
-    const rowIdx = Math.floor(i / 2);
-    const x = padX + colIdx * (cardW + gapX);
-    const y = headerH + 18 + rowIdx * (cardH + gapY);
-    const col = langColor(repo.primaryLang);
-    const descLines = wrapText(repo.description, 42, 2);
-    const updated = relativeTime(repo.updated_at, nowMs);
-
-    parts.push(`<g>`);
-    parts.push(`<rect x="${x}" y="${y}" width="${cardW}" height="${cardH}" rx="10" fill="#0d1527" fill-opacity="0.88" stroke="#1e293b" stroke-width="1"/>`);
-
-    // Card mini header
-    parts.push(`<circle cx="${x + 16}" cy="${y + 13}" r="2.6" fill="${col}"/>`);
-    parts.push(`<text x="${x + 25}" y="${y + 17}" font-family="${fontMono}" font-size="10" fill="#94a3b8">${escXml(repo.name)}</text>`);
-    parts.push(`<line x1="${x}" y1="${y + 26}" x2="${x + cardW}" y2="${y + 26}" stroke="#172036" stroke-width="1"/>`);
-
-    // Repo name & description
-    parts.push(`<text x="${x + 18}" y="${y + 50}" font-family="${fontSans}" font-size="16" font-weight="700" fill="#f8fafc">${escXml(repo.name)}</text>`);
-    descLines.forEach((line, li) => {
-      parts.push(`<text x="${x + 18}" y="${y + 68 + li * 14}" font-family="${fontSans}" font-size="11" fill="#94a3b8">${escXml(line)}</text>`);
-    });
-
-    // Primary language badge
-    const langLabel = repo.primaryLang || "Repository";
-    const pillW = Math.max(44, langLabel.length * 6.5 + 18);
-    const pillY = y + 92;
-    parts.push(`<rect x="${x + 18}" y="${pillY}" width="${pillW.toFixed(0)}" height="18" rx="5" fill="#151f36" stroke="#263554" stroke-width="1"/>`);
-    parts.push(`<text x="${x + 18 + pillW / 2}" y="${pillY + 12}" text-anchor="middle" font-family="${fontSans}" font-size="10" font-weight="600" fill="#cbd5e1">${escXml(langLabel)}</text>`);
-
-    // Footer stars + updated
-    parts.push(`<text x="${x + 18}" y="${y + 125}" font-family="${fontSans}" font-size="10" fill="#94a3b8">&#9733; ${repo.stargazers_count} &#183; updated ${escXml(updated)}</text>`);
-
-    // Right-side circular language share ring
-    const ringCx = x + cardW - 48;
-    const ringCy = y + 82;
-    const ringR = 23;
-    const circ = 2 * Math.PI * ringR;
-    const pct = Math.max(0, Math.min(100, repo.primaryLangPct));
-    const offset = circ * (1 - pct / 100);
-    parts.push(`<circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="#1e293b" stroke-width="4.5"/>`);
-    parts.push(
-      `<circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="${col}" stroke-width="4.5" ` +
-        `stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" ` +
-        `transform="rotate(-90 ${ringCx} ${ringCy})"/>`
-    );
-    parts.push(`<text x="${ringCx}" y="${ringCy}" text-anchor="middle" dominant-baseline="central" font-family="${fontSans}" font-size="11" font-weight="700" fill="#f8fafc">${pct}%</text>`);
-
-    parts.push(`</g>`);
-  });
-
-  parts.push(`</g>`);
-  parts.push(`</svg>`);
-  return parts.join("\n");
+  </defs>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0c1324" stroke="#1e2942" stroke-width="1"/>
+  <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="url(#cardNebula)"/>
+  <circle cx="18" cy="15" r="2.8" fill="${col}"/>
+  <text x="28" y="19" font-family="${fontMono}" font-size="10.5" fill="#94a3b8">${escXml(repo.name)}</text>
+  <line x1="1" y1="29" x2="${W - 1}" y2="29" stroke="#172036" stroke-width="1"/>
+  <text x="20" y="54" font-family="${fontSans}" font-size="17" font-weight="700" fill="#f8fafc">${escXml(repo.name)}</text>
+  ${descLines
+    .map(
+      (line, li) =>
+        `<text x="20" y="${73 + li * 14}" font-family="${fontSans}" font-size="11" fill="#94a3b8">${escXml(line)}</text>`
+    )
+    .join("\n  ")}
+  <rect x="20" y="96" width="${pillW.toFixed(0)}" height="18" rx="5" fill="#151f36" stroke="#263554" stroke-width="1"/>
+  <text x="${(20 + pillW / 2).toFixed(1)}" y="108" text-anchor="middle" font-family="${fontSans}" font-size="10" font-weight="600" fill="#cbd5e1">${escXml(langLabel)}</text>
+  <text x="20" y="130" font-family="${fontSans}" font-size="10.5" fill="#94a3b8">&#9733; ${repo.stargazers_count} &#183; updated ${escXml(updated)}</text>
+  <circle cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="#1e293b" stroke-width="4.5"/>
+  <circle class="ring-arc" cx="${ringCx}" cy="${ringCy}" r="${ringR}" fill="none" stroke="${col}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${circ.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}" transform="rotate(-90 ${ringCx} ${ringCy})"/>
+  <text x="${ringCx}" y="${ringCy}" text-anchor="middle" dominant-baseline="central" font-family="${fontSans}" font-size="11" font-weight="700" fill="#f8fafc">${pct}%</text>
+</svg>`;
 }
 
-function renderReadme({ displayName, subtitle, repoCount, totalStars, totalContributions, longestStreak, followers }) {
-  return `<h1 align="center">${displayName}</h1>
-
-<p align="center">${subtitle}</p>
-
-<p align="center">
-  <img src="./assets/repo-galaxy.svg" alt="Repo Galaxy for @${USERNAME}" width="100%" />
-</p>
-
-<p align="center">
-  <strong>${repoCount}</strong> public repositories, <strong>${totalStars}</strong> stars, <strong>${totalContributions}</strong> contributions in the last year, a longest streak of <strong>${longestStreak}</strong> days and <strong>${followers}</strong> followers.
-</p>
-
-## Brightest stars
-
-<p align="center">
-  <img src="./assets/projects-list.svg" alt="Brightest stars projects list" width="100%" />
-</p>
-`;
+function replaceBlock(content, markerName, newInner) {
+  const startTag = `<!-- ${markerName}:START -->`;
+  const endTag = `<!-- ${markerName}:END -->`;
+  const startIdx = content.indexOf(startTag);
+  const endIdx = content.indexOf(endTag);
+  if (startIdx === -1 || endIdx === -1 || endIdx < startIdx) {
+    throw new Error(`Missing ${startTag} / ${endTag} markers in README.md`);
+  }
+  return (
+    content.slice(0, startIdx + startTag.length) +
+    "\n" +
+    newInner.trim() +
+    "\n" +
+    content.slice(endIdx)
+  );
 }
 
 async function main() {
   const nowMs = Date.now();
-  const [user, reposRaw, contribs] = await Promise.all([
-    ghJson(`https://api.github.com/users/${USERNAME}`),
-    ghJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`),
-    fetchContributions(USERNAME),
-  ]);
+  let cache = {};
+  if (fs.existsSync(CACHE_PATH)) {
+    try {
+      cache = JSON.parse(fs.readFileSync(CACHE_PATH, "utf8"));
+    } catch {
+      cache = {};
+    }
+  }
+
+  let user;
+  let reposRaw;
+  try {
+    [user, reposRaw] = await Promise.all([
+      ghJson(`https://api.github.com/users/${USERNAME}`),
+      ghJson(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`),
+    ]);
+    cache._user = user;
+    cache._repos = reposRaw;
+  } catch (err) {
+    if (cache._user && cache._repos) {
+      console.warn(`Using cached GitHub profile/repos due to API error: ${err.message}`);
+      user = cache._user;
+      reposRaw = cache._repos;
+    } else {
+      throw err;
+    }
+  }
+  const contribs = await fetchContributions(USERNAME);
 
   const repos = reposRaw.filter((r) => !r.fork);
   const langTotals = {};
   const repoLangMap = new Map();
+  cache._langs = cache._langs || {};
 
   for (const repo of repos) {
-    const langs = await ghJson(repo.languages_url);
+    const cached = cache._langs[repo.name];
+    let langs;
+    if (cached && cached.pushed_at === repo.pushed_at && cached.langs) {
+      langs = cached.langs;
+    } else if (!repo.language && repo.size === 0) {
+      langs = {};
+      cache._langs[repo.name] = { pushed_at: repo.pushed_at, langs };
+    } else {
+      try {
+        langs = await ghJson(repo.languages_url);
+        cache._langs[repo.name] = { pushed_at: repo.pushed_at, langs };
+      } catch (err) {
+        if (cached?.langs) {
+          langs = cached.langs;
+        } else if (repo.language) {
+          langs = { [repo.language]: Math.max(1, repo.size || 1) };
+        } else {
+          langs = {};
+        }
+      }
+    }
     repoLangMap.set(repo.name, langs);
     for (const [lang, bytes] of Object.entries(langs)) {
       langTotals[lang] = (langTotals[lang] || 0) + bytes;
     }
   }
+  fs.writeFileSync(CACHE_PATH, JSON.stringify(cache, null, 2), "utf8");
 
   const totalBytes = Object.values(langTotals).reduce((a, b) => a + b, 0) || 1;
   const topLangs = Object.entries(langTotals)
@@ -492,7 +520,6 @@ async function main() {
 
   const totalStars = repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0);
 
-  // Featured top 4 projects (excluding profile repo itself unless needed)
   const featuredRepos = repos
     .filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase())
     .sort((a, b) => {
@@ -507,14 +534,13 @@ async function main() {
       const primaryLang = repo.language || entries[0]?.[0] || "Code";
       const primaryBytes = langs[primaryLang] ?? entries[0]?.[1] ?? 0;
       const primaryLangPct = sum > 0 ? Math.round((primaryBytes / sum) * 100) : 100;
-      return {
-        ...repo,
-        primaryLang,
-        primaryLangPct,
-      };
+      return { ...repo, primaryLang, primaryLangPct };
     });
 
   fs.mkdirSync(ASSETS_DIR, { recursive: true });
+  const legacyListPath = path.join(ASSETS_DIR, "projects-list.svg");
+  if (fs.existsSync(legacyListPath)) fs.unlinkSync(legacyListPath);
+
   fs.writeFileSync(
     path.join(ASSETS_DIR, "repo-galaxy.svg"),
     renderRepoGalaxySvg({
@@ -527,26 +553,58 @@ async function main() {
     "utf8"
   );
   fs.writeFileSync(
-    path.join(ASSETS_DIR, "projects-list.svg"),
-    renderProjectsListSvg({ featuredRepos, nowMs }),
+    path.join(ASSETS_DIR, "projects-header.svg"),
+    renderProjectsHeaderSvg(featuredRepos.length),
     "utf8"
   );
-  fs.writeFileSync(
-    path.join(ROOT, "README.md"),
-    renderReadme({
-      displayName: user.name || USERNAME,
-      subtitle: SUBTITLE,
-      repoCount: user.public_repos ?? repos.length,
-      totalStars,
-      totalContributions: contribs.totalContributions,
-      longestStreak: contribs.longestStreak,
-      followers: user.followers ?? 0,
-    }),
-    "utf8"
-  );
+  featuredRepos.forEach((repo, i) => {
+    fs.writeFileSync(
+      path.join(ASSETS_DIR, `project-${i}.svg`),
+      renderProjectCardSvg(repo, nowMs),
+      "utf8"
+    );
+  });
+
+  const repoCount = user.public_repos ?? repos.length;
+  const followers = user.followers ?? 0;
+
+  const galaxyBlock = `<p align="center">
+  <a href="https://github.com/${USERNAME}?tab=repositories">
+    <img src="./assets/repo-galaxy.svg" alt="Repo Galaxy for @${USERNAME}" width="100%" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>${repoCount}</strong> public repositories, <strong>${totalStars}</strong> stars, <strong>${contribs.totalContributions}</strong> contributions in the last year, a longest streak of <strong>${contribs.longestStreak}</strong> days and <strong>${followers}</strong> followers.
+</p>`;
+
+  const rows = [];
+  for (let i = 0; i < featuredRepos.length; i += 2) {
+    const pair = featuredRepos
+      .slice(i, i + 2)
+      .map(
+        (r, offset) =>
+          `<a href="${r.html_url}"><img src="./assets/project-${i + offset}.svg" alt="${escXml(r.name)} (${r.primaryLang}, ${r.stargazers_count} stars)" width="49%" /></a>`
+      )
+      .join("\n  ");
+    rows.push(`<p align="center">\n  ${pair}\n</p>`);
+  }
+
+  const brightestBlock = `<p align="center">
+  <a href="https://github.com/${USERNAME}?tab=repositories">
+    <img src="./assets/projects-header.svg" alt="PROJECTS.LIST" width="100%" />
+  </a>
+</p>
+
+${rows.join("\n\n")}`;
+
+  let readme = fs.readFileSync(README_PATH, "utf8");
+  readme = replaceBlock(readme, "REPO-GALAXY", galaxyBlock);
+  readme = replaceBlock(readme, "BRIGHTEST-STARS", brightestBlock);
+  fs.writeFileSync(README_PATH, readme, "utf8");
 
   console.log(
-    `Generated README + SVGs for @${USERNAME}: ${user.public_repos} repos, ${totalStars} stars, ${contribs.totalContributions} contribs, ${contribs.longestStreak}d streak`
+    `Generated README + clickable SVGs for @${USERNAME}: ${repoCount} repos, ${totalStars} stars, ${contribs.totalContributions} contribs, ${contribs.longestStreak}d streak`
   );
 }
 
