@@ -166,25 +166,64 @@ function renderRepoGalaxySvg(data) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Repo Galaxy for @${escXml(username)}">`
   );
   parts.push(`<style>
-    @keyframes galaxySettle {
-      0% { opacity: 0.82; transform: scale(0.985); }
-      100% { opacity: 1; transform: scale(1); }
+    @keyframes galaxyRotateIn {
+      0% { opacity: 0.75; transform: rotate(-16deg) scale(0.96); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1); }
     }
-    @keyframes starPulse {
-      0% { opacity: 0.75; }
-      50% { opacity: 1; }
-      100% { opacity: 0.92; }
+    @keyframes orbitSweep {
+      0% { transform: rotate(-14deg); }
+      100% { transform: rotate(346deg); }
+    }
+    @keyframes coreBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes heroHaloPulse {
+      0%, 100% { transform: scale(0.94); opacity: 0.88; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    @keyframes labelSlide {
+      0% { opacity: 0.72; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
     }
     .galaxy-spin {
       transform-box: fill-box;
       transform-origin: center;
-      animation: galaxySettle 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: galaxyRotateIn 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    .orbit-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSweep 4.6s linear 1 both;
+    }
+    .core-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: coreBreathe 2.2s ease-in-out 2 both;
+    }
+    .twinkle-a { animation: starTwinkle 2.1s ease-in-out 0s 2 both; }
+    .twinkle-b { animation: starTwinkle 2.1s ease-in-out 0.6s 2 both; }
+    .twinkle-c { animation: starTwinkle 2.1s ease-in-out 1.2s 2 both; }
     .hero-star {
-      animation: starPulse 2.4s ease-out 1 both;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: heroHaloPulse 1.5s ease-in-out 3 both;
     }
+    .arm-row { animation: labelSlide 0.7s ease-out both; }
+    .arm-0 { animation-delay: 0.1s; }
+    .arm-1 { animation-delay: 0.22s; }
+    .arm-2 { animation-delay: 0.34s; }
+    .arm-3 { animation-delay: 0.46s; }
     @media (prefers-reduced-motion: reduce) {
-      .galaxy-spin, .hero-star { animation: none !important; }
+      .galaxy-spin, .orbit-ring, .core-glow, .twinkle-a, .twinkle-b, .twinkle-c, .hero-star, .arm-row {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>`);
   parts.push(`<defs>
@@ -218,15 +257,17 @@ function renderRepoGalaxySvg(data) {
   parts.push(`<g clip-path="url(#cardClip)">`);
   parts.push(`<ellipse cx="${CX}" cy="${CY}" rx="250" ry="155" fill="url(#nebulaCore)"/>`);
 
-  // Background starfield
+  // Background starfield with staggered twinkle classes
   const starPalette = ["#cbd5e1", "#93c5fd", "#fde68a", "#e2e8f0"];
+  const twinkleClasses = ["twinkle-a", "twinkle-b", "twinkle-c", ""];
   for (let i = 0; i < 165; i++) {
     const sx = 240 + rng() * (W - 255);
     const sy = 14 + rng() * (H - 28);
     const sr = 0.45 + rng() * 0.95;
-    const op = (0.14 + rng() * 0.42).toFixed(2);
+    const op = (0.18 + rng() * 0.42).toFixed(2);
     const col = starPalette[Math.floor(rng() * starPalette.length)];
-    parts.push(`<circle cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr.toFixed(2)}" fill="${col}" opacity="${op}"/>`);
+    const cls = i % 3 === 0 ? ` class="${twinkleClasses[i % 3]}"` : "";
+    parts.push(`<circle${cls} cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="${sr.toFixed(2)}" fill="${col}" opacity="${op}"/>`);
   }
 
   parts.push(`<g class="galaxy-spin">`);
@@ -252,10 +293,12 @@ function renderRepoGalaxySvg(data) {
   }
 
   parts.push(
-    `<g transform="translate(${CX} ${CY}) rotate(-14)">` +
-      `<ellipse cx="0" cy="0" rx="46" ry="22" fill="none" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="0.9"/>` +
-      `<ellipse cx="0" cy="0" rx="25" ry="12" fill="none" stroke="#bfdbfe" stroke-opacity="0.24" stroke-width="0.9"/>` +
-      `<circle cx="0" cy="0" r="14" fill="url(#starGlowCool)"/>` +
+    `<g transform="translate(${CX} ${CY})">` +
+      `<g class="orbit-ring">` +
+        `<ellipse cx="0" cy="0" rx="46" ry="22" fill="none" stroke="#93c5fd" stroke-opacity="0.24" stroke-width="1" stroke-dasharray="6 4"/>` +
+        `<ellipse cx="0" cy="0" rx="25" ry="12" fill="none" stroke="#bfdbfe" stroke-opacity="0.32" stroke-width="1"/>` +
+      `</g>` +
+      `<circle class="core-glow" cx="0" cy="0" r="14" fill="url(#starGlowCool)"/>` +
       `<circle cx="0" cy="0" r="3.4" fill="#f8fafc"/>` +
     `</g>`
   );
@@ -284,6 +327,7 @@ function renderRepoGalaxySvg(data) {
 
   const labeledCount = Math.min(5, sortedRepos.length);
   const placedLabels = [];
+  const labelSvgParts = [];
 
   sortedRepos.forEach((repo, idx) => {
     const lang = repo.language || (topLangs[0]?.name ?? "TypeScript");
@@ -329,8 +373,8 @@ function renderRepoGalaxySvg(data) {
       ly = Math.max(26, Math.min(H - 22, ly));
       placedLabels.push({ x: lx, y: ly });
       const starBadgeCol = stars > 0 ? "#fbbf24" : "#94a3b8";
-      parts.push(
-        `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">` +
+      labelSvgParts.push(
+        `<text class="arm-row arm-${Math.min(3, idx)}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" paint-order="stroke" stroke="#080d1a" stroke-width="3" stroke-linejoin="round" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600">` +
           `<tspan fill="#e2e8f0">${escXml(repo.name)}</tspan>` +
           `<tspan fill="${starBadgeCol}"> &#9733; ${stars}</tspan>` +
         `</text>`
@@ -338,6 +382,7 @@ function renderRepoGalaxySvg(data) {
     }
   });
   parts.push(`</g>`);
+  parts.push(...labelSvgParts);
 
   const fontSans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
   parts.push(`<g font-family="${fontSans}">`);
@@ -349,9 +394,11 @@ function renderRepoGalaxySvg(data) {
   parts.push(`<text x="44" y="212" font-size="10" font-weight="700" letter-spacing="2" fill="#94a3b8">ARMS</text>`);
   topLangs.slice(0, 4).forEach((lang, i) => {
     const rowY = 238 + i * 24;
+    parts.push(`<g class="arm-row arm-${i}">`);
     parts.push(`<circle cx="50" cy="${rowY - 4}" r="4.5" fill="${lang.color}"/>`);
     parts.push(`<text x="64" y="${rowY}" font-size="12" font-weight="600" fill="#e2e8f0">${escXml(lang.name)}</text>`);
     parts.push(`<text x="216" y="${rowY}" text-anchor="end" font-size="12" font-weight="500" fill="#94a3b8">${lang.pct}%</text>`);
+    parts.push(`</g>`);
   });
   parts.push(`</g>`);
 
@@ -365,6 +412,16 @@ function renderProjectsHeaderSvg(projectCount) {
   const H = 50;
   const fontMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Projects list header">
+  <style>
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0.15; }
+    }
+    .term-cursor { animation: cursorBlink 0.9s step-end 5 both; }
+    @media (prefers-reduced-motion: reduce) {
+      .term-cursor { animation: none !important; opacity: 1 !important; }
+    }
+  </style>
   <defs>
     <linearGradient id="hdrBg" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#080d1a"/>
@@ -376,12 +433,13 @@ function renderProjectsHeaderSvg(projectCount) {
   <g font-family="${fontMono}" font-size="11">
     <text x="24" y="29" font-weight="700" letter-spacing="2.2" fill="#94a3b8">PROJECTS.LIST</text>
     <text x="172" y="29" fill="#94a3b8">./projects.sh --all</text>
+    <rect class="term-cursor" x="304" y="19" width="6" height="12" rx="1" fill="#60a5fa"/>
     <text x="${W - 24}" y="29" text-anchor="end" fill="#94a3b8">${projectCount} projects</text>
   </g>
 </svg>`;
 }
 
-function renderProjectCardSvg(repo, nowMs) {
+function renderProjectCardSvg(repo, nowMs, idx = 0) {
   const W = 442;
   const H = 144;
   const col = langColor(repo.primaryLang);
@@ -395,10 +453,31 @@ function renderProjectCardSvg(repo, nowMs) {
   const circ = 2 * Math.PI * ringR;
   const pct = Math.max(0, Math.min(100, repo.primaryLangPct));
   const offset = circ * (1 - pct / 100);
+  const delay = (0.08 + idx * 0.12).toFixed(2);
+  const startOffset = (offset + (circ - offset) * 0.25).toFixed(2);
   const fontSans = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
   const fontMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escXml(repo.name)} project card">
+  <style>
+    @keyframes ringSweep {
+      0% { stroke-dashoffset: ${startOffset}; }
+      100% { stroke-dashoffset: ${offset.toFixed(2)}; }
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 0.7; }
+      50% { opacity: 1; }
+    }
+    .ring-arc {
+      animation: ringSweep 0.9s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s both;
+    }
+    .status-dot {
+      animation: dotPulse 1.4s ease-in-out ${delay}s 3 both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring-arc, .status-dot { animation: none !important; }
+    }
+  </style>
   <defs>
     <radialGradient id="cardNebula" cx="85%" cy="15%" r="65%">
       <stop offset="0%" stop-color="#312e81" stop-opacity="0.22"/>
@@ -407,7 +486,7 @@ function renderProjectCardSvg(repo, nowMs) {
   </defs>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="#0c1324" stroke="#1e2942" stroke-width="1"/>
   <rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="12" fill="url(#cardNebula)"/>
-  <circle cx="18" cy="15" r="2.8" fill="${col}"/>
+  <circle class="status-dot" cx="18" cy="15" r="2.8" fill="${col}"/>
   <text x="28" y="19" font-family="${fontMono}" font-size="10.5" fill="#94a3b8">${escXml(repo.name)}</text>
   <line x1="1" y1="29" x2="${W - 1}" y2="29" stroke="#172036" stroke-width="1"/>
   <text x="20" y="54" font-family="${fontSans}" font-size="17" font-weight="700" fill="#f8fafc">${escXml(repo.name)}</text>
@@ -560,7 +639,7 @@ async function main() {
   featuredRepos.forEach((repo, i) => {
     fs.writeFileSync(
       path.join(ASSETS_DIR, `project-${i}.svg`),
-      renderProjectCardSvg(repo, nowMs),
+      renderProjectCardSvg(repo, nowMs, i),
       "utf8"
     );
   });
