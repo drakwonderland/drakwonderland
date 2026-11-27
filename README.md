@@ -72,7 +72,6 @@
 | **AlertShield** | Offline flood (`15 / 30 cm`), fire (`0.100°C` IR error), and gas (`1.01 s` response) warning device, `100%` across 90 trials | Arduino C++ | [Case study](https://portfolio.l-ala.studio/alertshield.html) |
 | **KuryenTipid** | Meralco IDOL 2026 proactive electricity budgeting app with AI bill scanning, meter tracking, and English/Taglish assistant | TypeScript, PLpgSQL | [Repository](https://github.com/mrmeralco/TeamOhmMyGrid) |
 | **Nvidium** | Custom workstation workshop proposal with interactive PC quote configurator, compatibility rules, and SLA plans | JavaScript, Bootstrap 5 | [Live](https://ccs10.l-ala.studio) · [Repo](https://github.com/drakwonderland/Nvidium) |
-| **Interactive Web Engine** | State-driven front-end app with reactive UI patterns and custom routing | JavaScript, Tailwind CSS | |
 
 <details>
 <summary><b>AlertShield Benchmarks & Sensor Breakdown</b></summary>
