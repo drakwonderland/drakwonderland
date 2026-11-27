@@ -7,8 +7,8 @@
 [![GitHub](https://img.shields.io/badge/GitHub-drakwonderland-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/drakwonderland)
 
 <p align="center">
-  <b>Computer Science Undergraduate · Systems & Hardware Prototypes · Automotive Enthusiast</b><br>
-  Building low-level microcontroller firmware, web tools, and modified mechanical systems.
+  <b>Computer Science Undergraduate · Philippines · Open to internships</b><br>
+  Building low-latency architectures, offline IoT telemetry devices, and resilient full-stack systems.
 </p>
 
 </div>
@@ -54,6 +54,7 @@
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-CC292B?style=flat-square&logo=microsoftsqlserver&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
@@ -64,41 +65,35 @@
 ![VS Code](https://img.shields.io/badge/VS_Code-007ACC?style=flat-square&logo=visual-studio-code&logoColor=white)
 ![Arduino](https://img.shields.io/badge/Arduino_Uno-00979D?style=flat-square&logo=arduino&logoColor=white)
 
-### Featured Engineering: AlertShield
+### Selected Work
 
-> **Best Capstone Award (Science & Technology)**, Don Bosco Academy Bacolor, 2026.
-> Offline early-warning hardware device for flood, fire, and toxic gas detection with zero cloud dependency.
-
-| Metric | Measured Value | Benchmark |
-| :--- | :--- | :--- |
-| **Alarm Success** | `100%` (90 trials) | Zero fail-to-trigger incidents |
-| **Gas Response** | `1.01 s` mean | `0.135s` faster than commercial detectors ($p=0.036$) |
-| **Thermal MAE** | `0.100°C` | Statistical parity with industrial thermometers ($p=0.343$) |
-| **Architecture** | `100% Offline` | Bare-metal C++ on Arduino Uno |
+| Project | Summary | Stack | Links |
+| :--- | :--- | :--- | :--- |
+| **AlertShield** | Offline flood (`15 / 30 cm`), fire (`0.100°C` IR error), and gas (`1.01 s` response) warning device, `100%` across 90 trials | Arduino C++ | [Case study](https://portfolio.l-ala.studio/alertshield.html) |
+| **KuryenTipid** | Meralco IDOL 2026 proactive electricity budgeting app with AI bill scanning, meter tracking, and English/Taglish assistant | TypeScript, PLpgSQL | [Repository](https://github.com/mrmeralco/TeamOhmMyGrid) |
+| **Nvidium** | Custom workstation workshop proposal with interactive PC quote configurator, compatibility rules, and SLA plans | JavaScript, Bootstrap 5 | [Live](https://ccs10.l-ala.studio) · [Repo](https://github.com/drakwonderland/Nvidium) |
+| **Interactive Web Engine** | State-driven front-end app with reactive UI patterns and custom routing | JavaScript, Tailwind CSS | |
 
 <details>
-<summary><b>Sensor Array & Technical Breakdown</b></summary>
+<summary><b>AlertShield Benchmarks & Sensor Breakdown</b></summary>
 <br>
 
-- **Flood Ingress:** HC-SR04 ultrasonic sensor tracking a buoyant float inside a 2-inch PVC conduit.
-- **Thermal Sentinel:** MLX90614 infrared thermopile calibrated to NFPA 72 (`>57°C`).
-- **Gas Array:** MQ-2 and MQ-7 sensors tracking LPG, methane, and CO down to 10% LEL (NFPA 715).
-- **Chassis:** CAD-modeled FDM PLA enclosure with 16x2 I2C LCD, buzzer, and LED matrix.
-
-**[Read the Full AlertShield Case Study](https://portfolio.l-ala.studio/alertshield.html)**
+- **Flood Ingress:** HC-SR04 ultrasonic sensor inside a 2-in PVC pylon (`15 / 30 cm` stages).
+- **Thermal Sentinel:** MLX90614 IR thermopile (`0.100°C` MAE, parity with industrial units, $p=0.343$).
+- **Gas Array:** MQ-series threshold loop (`1.01 s` mean response, `0.135s` faster than commercial detectors, $p=0.036$).
+- **Architecture:** `100%` offline bare-metal C++ on Arduino Uno inside an FDM PLA enclosure.
 
 </details>
 
-### Technical Experience
+### Experience & Education
 
-- **Embedded C/C++:** Bare-metal sensor telemetry and offline safety hardware.
-- **Java (OOP):** Object-oriented architecture and coursework projects.
-- **Web Stack:** Dynamic web apps using PHP, JavaScript, HTML5, and CSS3.
-- **Systems & Rigs:** Custom PC assembly, bench testing, and thermal tuning.
+- **Meralco IDOL Hackathon (2026):** Built KuryenTipid with Team Ohm My Grid during Meralco Power Academy's 24-hour national sprint.
+- **B.S. in Computer Science (In progress):** Systems programming, DSA, embedded C++ telemetry, and full-stack web architecture.
+- **Don Bosco Academy Grade 12 STEM (2026):** Best Capstone Project Award for AlertShield.
 
 ### Beyond the Terminal
 
-- **Automotive & Speed:** Hands-on engine diagnostics, ECU/mechanical mods, and performance driving (clocked up to `230 km/h`).
+- **Automotive & Speed:** Engine diagnostics, ECU/mechanical mods, and performance driving (up to `230 km/h`).
 - **Competitive Golf:** Lowest round `74`, longest drive `320 yards`.
 - **Modifier Mindset:** Engines, PCBs, or software, nothing stays `STOCK`.
 
