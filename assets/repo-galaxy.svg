@@ -574,7 +574,7 @@
 <g class="arm-row arm-0">
 <circle cx="50" cy="234" r="4.5" fill="#3178c6"/>
 <text x="64" y="238" font-size="12" font-weight="600" fill="#e2e8f0">TypeScript</text>
-<text x="216" y="238" text-anchor="end" font-size="12" font-weight="500" fill="#94a3b8">64%</text>
+<text x="216" y="238" text-anchor="end" font-size="12" font-weight="500" fill="#94a3b8">63%</text>
 </g>
 <g class="arm-row arm-1">
 <circle cx="50" cy="258" r="4.5" fill="#f1e05a"/>
