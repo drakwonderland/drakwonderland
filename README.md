@@ -86,15 +86,14 @@
 
 ### Experience & Education
 
-- **Meralco IDOL Hackathon (2026):** Built KuryenTipid with Team Ohm My Grid during Meralco Power Academy's 24-hour national sprint.
-- **B.S. in Computer Science (In progress):** Systems programming, DSA, embedded C++ telemetry, and full-stack web architecture.
+- **Meralco IDOL Hackathon (2026):** Built KuryenTipid with Team "Ohm My Grid" during Meralco Power Academy's 24-hour Hackathon.
+- **B.S. in Computer Science (In progress):** Systems programming, DSA, C++.
 - **Don Bosco Academy Grade 12 STEM (2026):** Best Capstone Project Award for AlertShield.
 
 ### Beyond the Terminal
 
 - **Automotive & Speed:** Engine diagnostics, ECU/mechanical mods, and performance driving (up to `230 km/h`).
 - **Competitive Golf:** Lowest round `74`, longest drive `320 yards`.
-- **Modifier Mindset:** Engines, PCBs, or software, nothing stays `STOCK`.
 
 <details>
 <summary><b>Critical part</b></summary>
