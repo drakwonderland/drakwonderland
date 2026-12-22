@@ -21,7 +21,7 @@
 </p>
 
 <p align="center">
-  <strong>10</strong> public repositories, <strong>1</strong> stars, <strong>154</strong> contributions in the last year, a longest streak of <strong>3</strong> days and <strong>2</strong> followers.
+  <strong>11</strong> public repositories, <strong>1</strong> stars, <strong>157</strong> contributions in the last year, a longest streak of <strong>3</strong> days and <strong>2</strong> followers.
 </p>
 <!-- REPO-GALAXY:END -->
 
@@ -36,12 +36,12 @@
 
 <p align="center">
   <a href="https://github.com/drakwonderland/ccs20project"><img src="./assets/project-0.svg" alt="ccs20project (Java, 1 stars)" width="49%" /></a>
-  <a href="https://github.com/drakwonderland/TeamOhmMyGrid"><img src="./assets/project-1.svg" alt="TeamOhmMyGrid (TypeScript, 0 stars)" width="49%" /></a>
+  <a href="https://github.com/drakwonderland/rfid-tracker-web"><img src="./assets/project-1.svg" alt="rfid-tracker-web (JavaScript, 0 stars)" width="49%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/drakwonderland/Nvidium"><img src="./assets/project-2.svg" alt="Nvidium (JavaScript, 0 stars)" width="49%" /></a>
-  <a href="https://github.com/drakwonderland/ccs10TempProject"><img src="./assets/project-3.svg" alt="ccs10TempProject (CSS, 0 stars)" width="49%" /></a>
+  <a href="https://github.com/drakwonderland/TeamOhmMyGrid"><img src="./assets/project-2.svg" alt="TeamOhmMyGrid (TypeScript, 0 stars)" width="49%" /></a>
+  <a href="https://github.com/drakwonderland/Nvidium"><img src="./assets/project-3.svg" alt="Nvidium (JavaScript, 0 stars)" width="49%" /></a>
 </p>
 <!-- BRIGHTEST-STARS:END -->
 
